@@ -12,8 +12,10 @@
       "capabilities": {
         "response_semantics": {
           "data_path": "$.dishes",
-          "title": "$.name",
-          "subtitle": "$.description"
+          "properties": {
+            "title": "$.name",
+            "subtitle": "$.description"
+          }
         }
       }
     },
@@ -23,8 +25,10 @@
       "capabilities": {
         "response_semantics": {
           "data_path": "$",
-          "title": "$.order_id",
-          "subtitle": "$.total_price"
+          "properties": {
+            "title": "$.order_id",
+            "subtitle": "$.total_price"
+          }
         }
       }
     }

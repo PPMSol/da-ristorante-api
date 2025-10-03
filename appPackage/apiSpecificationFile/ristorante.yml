@@ -3,7 +3,6 @@ info:
   title: Il Ristorante API
   version: "1.0.0"
 servers:
-  # Dev-tunnel или локальный хост будет подставлен тулкитом через переменную окружения
   - url: ${{OPENAPI_SERVER_URL}}/api
 
 paths:
@@ -11,18 +10,6 @@ paths:
     get:
       operationId: getDishes
       summary: Get today's dishes
-      description: Returns today's menu with optional filters via query params.
-      parameters:
-        - name: course
-          in: query
-          schema:
-            type: string
-          description: Filter by course (e.g., starter, pasta, dessert)
-        - name: allergens
-          in: query
-          schema:
-            type: string
-          description: Comma-separated allergens to exclude (e.g., gluten,nuts)
       responses:
         "200":
           description: A list of dishes
@@ -35,13 +22,10 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/Dish'
-        "500":
-          description: Server error
   /orders:
     post:
       operationId: placeOrder
       summary: Place an order
-      description: Creates an order from a list of items.
       requestBody:
         required: true
         content:
@@ -55,55 +39,38 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/OrderResponse'
-        "400":
-          description: Bad request
-        "500":
-          description: Server error
 
 components:
   schemas:
     Dish:
       type: object
       properties:
-        id:
-          type: string
-        name:
-          type: string
-        description:
-          type: string
-        price:
-          type: number
-        course:
-          type: string
+        id: { type: string }
+        name: { type: string }
+        description: { type: string }
+        price: { type: number }
+        course: { type: string }
         allergens:
           type: array
-          items:
-            type: string
+          items: { type: string }
       required: [id, name, price]
     OrderItem:
       type: object
       properties:
-        dish_id:
-          type: string
-        quantity:
-          type: integer
-          minimum: 1
+        dish_id: { type: string }
+        quantity: { type: integer, minimum: 1 }
       required: [dish_id, quantity]
     OrderRequest:
       type: object
       properties:
         items:
           type: array
-          items:
-            $ref: '#/components/schemas/OrderItem'
+          items: { $ref: '#/components/schemas/OrderItem' }
       required: [items]
     OrderResponse:
       type: object
       properties:
-        order_id:
-          type: string
-        total_price:
-          type: number
-        status:
-          type: string
+        order_id: { type: string }
+        total_price: { type: number }
+        status: { type: string }
       required: [order_id, total_price, status]

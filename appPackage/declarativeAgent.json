@@ -3,17 +3,14 @@
   "version": "v1.0",
   "name": "Il Ristorante",
   "description": "Order the most delicious Italian dishes and drinks from the comfort of your desk.",
-  "instructions": ["${file('instruction.txt')}"],
+  "instructions": "${file('instruction.txt')}",
   "conversation_starters": [
-    "What's for lunch today?",
-    "Do you have gluten-free options?",
-    "Show me vegetarian pasta.",
-    "I'd like to place an order."
+    { "text": "What's for lunch today?" },
+    { "text": "Do you have gluten-free options?" },
+    { "text": "Show me vegetarian pasta." },
+    { "text": "I'd like to place an order." }
   ],
   "actions": [
-    {
-      "id": "menuPlugin",
-      "file": "ai-plugin.json"
-    }
+    { "id": "menuPlugin", "file": "ai-plugin.json" }
   ]
 }
