@@ -133,3 +133,4 @@ publish:
     # the specified environment variable(s).
     writeToEnvironmentFile:
       publishedAppId: TEAMS_APP_PUBLISHED_APP_ID
+projectId: 53c33868-1a13-4657-88c5-93e7c0aadb3a

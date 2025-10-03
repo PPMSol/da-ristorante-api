@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.1/schema.json",
+  "schema_version": "v2.1",
+  "namespace": "ilristorante",
+  "name_for_human": "Il Ristorante",
+  "description_for_human": "See today's menu and place orders",
+  "description_for_model": "Plugin for getting the today's menu, optionally filtered by course and allergens, and placing food orders.",
+  "functions": [
+    {
+      "name": "getDishes",
+      "description": "Get today's menu of dishes with name and description",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$.dishes",
+          "title": "$.name",
+          "subtitle": "$.description"
+        }
+      }
+    },
+    {
+      "name": "placeOrder",
+      "description": "Place a food order and return order id and total price",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$",
+          "title": "$.order_id",
+          "subtitle": "$.total_price"
+        }
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": { "type": "None" },
+      "spec": { "url": "apiSpecificationFile/ristorante.yml" },
+      "run_for_functions": ["getDishes", "placeOrder"]
+    }
+  ]
+}
